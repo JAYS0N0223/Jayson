@@ -65,6 +65,7 @@ const serveStatic = (req, res) => {
       '.jpg': 'image/jpeg',
       '.jpeg': 'image/jpeg',
       '.svg': 'image/svg+xml',
+      '.glb': 'model/gltf-binary',
       '.ico': 'image/x-icon'
     }[extension] || 'application/octet-stream';
 
