@@ -963,7 +963,9 @@
     const guestbookStatus = document.querySelector('#guestbook-status');
     const guestbookKey = 'jayson-guestbook';
     const guestbookChannel = 'jayson-guestbook-sync';
-    const guestbookApiUrl = (window.GUESTBOOK_CONFIG && window.GUESTBOOK_CONFIG.localFallbackApi) || 'http://localhost:3000/api/guestbook';
+    const guestbookApiUrl = window.location.protocol === 'file:'
+      ? ((window.GUESTBOOK_CONFIG && window.GUESTBOOK_CONFIG.localFallbackApi) || 'http://localhost:3000/api/guestbook')
+      : `${window.location.origin}/api/guestbook`;
 
     const safeReadGuestbook = () => {
       try {

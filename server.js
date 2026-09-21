@@ -124,6 +124,7 @@ http.createServer((req, res) => {
   }
 
   serveStatic(req, res);
-}).listen(PORT, () => {
+}).listen(PORT, '0.0.0.0', () => {
   console.log(`Guestbook server listening on http://localhost:${PORT}`);
+  console.log(`Network access: http://<your-mac-ip>:${PORT}`);
 });
