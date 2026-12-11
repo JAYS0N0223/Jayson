@@ -355,8 +355,8 @@
       background: rgba(255,255,255,0.42);
       backdrop-filter: blur(10px);
       box-shadow: 0 10px 30px rgba(29,29,31,0.03);
-      opacity: 0;
-      transform: translateY(18px);
+      opacity: 1;
+      transform: translateY(0);
       transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.2s ease;
     }
     .content-card.is-visible {
@@ -1196,17 +1196,21 @@
         }
       });
 
-      try {
-        const supabaseEntries = await fetchGuestbookFromSupabase();
-        if (supabaseEntries && supabaseEntries.length) {
-          localStorage.setItem(guestbookKey, JSON.stringify(supabaseEntries));
-          renderGuestbook(supabaseEntries);
-          return;
+      const initializeGuestbook = async () => {
+        try {
+          const supabaseEntries = await fetchGuestbookFromSupabase();
+          if (supabaseEntries && supabaseEntries.length) {
+            localStorage.setItem(guestbookKey, JSON.stringify(supabaseEntries));
+            renderGuestbook(supabaseEntries);
+            return;
+          }
+        } catch (error) {
+          // fall back to local automation below
         }
-      } catch (error) {
-        // fall back to local automation below
-      }
-      hydrateGuestbook();
+        hydrateGuestbook();
+      };
+
+      initializeGuestbook();
     }
 
     setCurrentLink('about');
