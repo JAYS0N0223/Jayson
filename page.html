@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="王子壕的个人简历：艺术、音乐教育与文化项目实践。">
+  <title>王子壕 | 艺术与音乐实践者</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --bg-strong: #eff1f4;
+      --panel: rgba(255,255,255,0.72);
+      --panel-strong: #ffffff;
+      --line: rgba(29,29,31,0.12);
+      --text: #1d1d1f;
+      --muted: #696a70;
+      --soft: #8a8a8e;
+      --accent: #0071e3;
+      --accent-soft: rgba(0,113,227,0.09);
+      --shadow: 0 24px 60px rgba(29,29,31,0.1);
+      --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(0,113,227,0.08), transparent 25%),
+        radial-gradient(circle at right center, rgba(29,29,31,0.04), transparent 18%),
+        linear-gradient(180deg, #f5f5f7 0%, #f1f1f4 100%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 28px 60px;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 8px 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .brand-mark {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1d1d1f, #515158);
+      box-shadow: 0 0 0 4px rgba(29,29,31,0.06);
+    }
+    .date-label {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-family: var(--mono);
+    }
+
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 0 12px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(245,245,247,0.78);
+      backdrop-filter: blur(18px);
+    }
+    .topnav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .topnav a:hover,
+    .topnav a:focus-visible,
+    .topnav a.active,
+    .topnav a.is-current {
+      background: rgba(255,255,255,0.82);
+      border-color: rgba(29,29,31,0.06);
+      color: var(--text);
+      box-shadow: 0 12px 24px rgba(29,29,31,0.04);
+      outline: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.78fr);
+      gap: 56px;
+      align-items: end;
+      padding: 84px 0 56px;
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 720px;
+      margin-bottom: 18px;
+      font-family: var(--display);
+      font-size: clamp(52px, 7vw, 96px);
+      line-height: 0.98;
+      letter-spacing: -0.065em;
+      font-weight: 700;
+    }
+    .hero-copy {
+      max-width: 620px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.6;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-1px);
+      outline: none;
+    }
+    .button.primary {
+      background: var(--text);
+      color: #fff;
+      box-shadow: 0 18px 26px rgba(29,29,31,0.12);
+    }
+    .button.secondary {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(29,29,31,0.08);
+      color: var(--text);
+    }
+
+    .hero-panel {
+      position: relative;
+      min-height: 300px;
+      padding: 18px;
+      border-radius: 30px;
+      background: linear-gradient(150deg, rgba(15,15,18,0.96), rgba(36,36,40,0.92));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 22px;
+    }
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent 28%, transparent 72%, rgba(255,255,255,0.04));
+      pointer-events: none;
+    }
+    .panel-core {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #f5f5f7;
+      transform: translateY(20px);
+    }
+    .model-viewer {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 2;
+      width: min(34%, 170px);
+      height: 92px;
+      --poster-color: transparent;
+      --progress-bar-color: #ffffff;
+      --progress-mask: rgba(255,255,255,0.16);
+    }
+    .model-caption {
+      position: absolute;
+      right: 28px;
+      bottom: 24px;
+      z-index: 2;
+      margin: 0;
+      color: rgba(255,255,255,0.68);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-family: var(--mono);
+      pointer-events: none;
+    }
+    .panel-name {
+      font-family: var(--display);
+      font-size: clamp(50px, 6vw, 72px);
+      line-height: 1;
+      letter-spacing: -0.12em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .panel-tag {
+      color: rgba(255,255,255,0.68);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      font-family: var(--mono);
+      text-transform: uppercase;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 72px;
+      margin-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 78px;
+      align-self: start;
+      padding: 30px 8px 0 0;
+    }
+    .sidebar-block { margin-bottom: 34px; }
+    .sidebar-title {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .meta-list {
+      display: grid;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .meta-item dt {
+      margin: 0 0 4px;
+      color: var(--soft);
+      font-size: 12px;
+    }
+    .meta-item dd {
+      margin: 0;
+      color: var(--text);
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.5);
+      color: var(--text);
+      font-size: 12px;
+    }
+    .note-box {
+      padding: 16px 18px;
+      border: 1px solid rgba(29,29,31,0.08);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.66);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .side-nav {
+      display: grid;
+      gap: 2px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .side-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+    .side-nav a span {
+      color: var(--soft);
+      font-size: 10px;
+      font-family: var(--mono);
+    }
+    .side-nav a:hover,
+    .side-nav a.is-current {
+      color: var(--text);
+      transform: translateX(2px);
+    }
+
+    .content { padding: 30px 0 10px; }
+    .content-card {
+      position: relative;
+      padding: 28px 28px 30px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(29,29,31,0.08);
+      border-radius: 28px;
+      background: rgba(255,255,255,0.42);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(29,29,31,0.03);
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.2s ease;
+    }
+    .content-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .content-card:hover {
+      box-shadow: 0 18px 34px rgba(29,29,31,0.05);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .card-header h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(28px, 3vw, 36px);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+      font-weight: 600;
+    }
+    .section-index {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-family: var(--mono);
+    }
+    .lead {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .feature-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 220px;
+      background: linear-gradient(135deg, #dfe3ea, #cdd5dd);
+      border-radius: 22px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
+    }
+    .feature-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.88) contrast(1.05);
+      transition: transform 0.6s ease;
+    }
+    .feature-card:hover img { transform: scale(1.04); }
+    .feature-card figcaption {
+      position: absolute;
+      right: 16px;
+      bottom: 12px;
+      color: #fff;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-family: var(--mono);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 26px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+    .timeline-item:first-child { border-top: none; }
+    .time {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      font-family: var(--mono);
+    }
+    .timeline-body h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+    .timeline-body p,
+    .timeline-body li {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .timeline-body ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .timeline-body li + li { margin-top: 6px; }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .project-card {
+      display: grid;
+      gap: 12px;
+      padding: 18px 18px 16px;
+      border: 1px solid rgba(29,29,31,0.08);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.7);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 28px rgba(29,29,31,0.05);
+    }
+    .project-card .label {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-family: var(--mono);
+    }
+    .project-card h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+    .project-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .project-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: start;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 18px;
+      border: 1px solid rgba(29,29,31,0.08);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.66);
+      font-size: 14px;
+      color: var(--text);
+    }
+    .skill-item::before {
+      content: "+";
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+    }
+    .contact-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .contact-links a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 1px solid rgba(29,29,31,0.08);
+      background: rgba(255,255,255,0.7);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .guestbook-layout {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+      gap: 28px;
+    }
+    .guestbook-form {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      padding: 20px;
+      border: 1px solid rgba(29,29,31,0.08);
+      border-radius: 22px;
+      background: rgba(255,255,255,0.74);
+      box-shadow: 0 16px 28px rgba(29,29,31,0.04);
+    }
+    .field-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .guestbook-form input,
+    .guestbook-form textarea {
+      width: 100%;
+      border: 1px solid rgba(29,29,31,0.12);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.74);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .guestbook-form textarea { min-height: 128px; resize: vertical; }
+    .guestbook-form input:focus,
+    .guestbook-form textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .form-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--soft);
+      font-size: 11px;
+    }
+    .guestbook-submit {
+      justify-self: start;
+      border: 0;
+      cursor: pointer;
+    }
+    .guestbook-status {
+      min-height: 24px;
+      margin: 0;
+      color: var(--accent);
+      font-size: 12px;
+    }
+    .guestbook-list {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      max-height: 460px;
+      overflow-y: auto;
+      padding: 8px 8px 8px 0;
+    }
+    .guestbook-entry {
+      display: grid;
+      gap: 12px;
+      padding: 16px 18px;
+      border: 1px solid rgba(29,29,31,0.08);
+      border-left: 3px solid rgba(0,113,227,0.7);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(245,247,250,0.9));
+      box-shadow: 0 12px 24px rgba(29,29,31,0.03);
+    }
+    .entry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .entry-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .entry-avatar {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1d1d1f, #4b4e57);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .entry-name { font-size: 14px; font-weight: 600; }
+    .entry-time { color: var(--soft); font: 10px var(--mono); }
+    .entry-message { margin: 0; color: var(--muted); font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .guestbook-empty { margin: 0; color: var(--soft); font-size: 14px; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 24px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: var(--mono);
+    }
+
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: 1fr; gap: 30px; }
+      .sidebar { position: static; padding: 22px 0 0; }
+      .sidebar-block { margin-bottom: 22px; }
+      .feature-grid,
+      .project-grid,
+      .skill-grid,
+      .guestbook-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .page { padding-left: 18px; padding-right: 18px; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-top: 60px;
+      }
+      .hero-panel { min-height: 220px; }
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="site-header">
+      <div class="brand"><span class="brand-mark"></span> Portfolio / CV</div>
+      <div class="date-label">Last updated · 2026.09.17</div>
+    </header>
+
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#about">简介</a>
+      <a href="#experience">经历</a>
+      <a href="#projects">项目</a>
+      <a href="#skills">技能</a>
+      <a href="#contact">联系</a>
+      <a href="#guestbook">留言</a>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Artist / educator / producer</p>
+        <h1>把舞台变成现场。</h1>
+        <p class="hero-copy">我在音乐、舞台与文化项目之间搭建桥梁：负责课程设计、现场组织与项目执行，关注人与空间如何在真实场景里相遇，并被记住。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#contact">联络我</a>
+          <a class="button secondary" href="#experience">查看经历</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="王子壕名片与闪电麦昆 3D 模型">
+        <div class="panel-core">
+          <div class="panel-name">王子壕</div>
+          <div class="panel-tag">Art / Live / Culture</div>
+        </div>
+        <model-viewer
+          class="model-viewer"
+          src="./lightning_mcqueen_xbox_360.glb"
+          alt="闪电麦昆 3D 模型"
+          camera-controls
+          auto-rotate
+          rotation-per-second="18deg"
+          shadow-intensity="1"
+          exposure="1.05"
+          environment-image="neutral"
+          interaction-prompt="auto">
+        </model-viewer>
+        <p class="model-caption">Drag to explore / Scroll to zoom</p>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <aside class="sidebar">
+        <div class="sidebar-block">
+          <p class="sidebar-title">Contact</p>
+          <dl class="meta-list">
+            <div class="meta-item">
+              <dt>电话</dt>
+              <dd>6767 1044</dd>
+            </div>
+            <div class="meta-item">
+              <dt>邮箱</dt>
+              <dd><a href="mailto:zihhao_ww1@163.com">zihhao_ww1@163.com</a></dd>
+            </div>
+            <div class="meta-item">
+              <dt>现居</dt>
+              <dd>香港 / 福建</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="sidebar-block">
+          <p class="sidebar-title">Focus</p>
+          <div class="tag-list">
+            <span class="tag">艺术科技</span>
+            <span class="tag">音乐教育</span>
+            <span class="tag">现场设计</span>
+            <span class="tag">文化项目</span>
+          </div>
+        </div>
+
+        <div class="sidebar-block">
+          <div class="note-box">我关注艺术如何在真实现场发生：从排练室、课堂到大型节庆和非遗舞台。</div>
+        </div>
+
+        <nav class="side-nav" aria-label="章节导航">
+          <a href="#about"><span>01</span> 个人简介</a>
+          <a href="#experience"><span>02</span> 教育与实习</a>
+          <a href="#projects"><span>03</span> 代表项目</a>
+          <a href="#skills"><span>04</span> 专业技能</a>
+          <a href="#contact"><span>05</span> 联系方式</a>
+          <a href="#guestbook"><span>06</span> 留言板</a>
+        </nav>
+      </aside>
+
+      <div class="content">
+        <section id="about" class="content-card">
+          <div class="card-header">
+            <h2>个人简介</h2>
+            <span class="section-index">01 / About</span>
+          </div>
+          <p class="lead">具备教师、演出、活动执行与项目统筹经验，善于将排练、课程与现场组织整合成一个完整的艺术体验。我关注艺术与新媒体、活动策划与文化传承的交汇，希望在跨学科的环境中把创意和人文关怀落地为有温度的现场记忆。</p>
+          <div class="feature-grid" aria-label="现场照片">
+            <figure class="feature-card"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1200&q=85" alt="舞台与座位"><figcaption>Stage / 01</figcaption></figure>
+            <figure class="feature-card"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85" alt="舞台麦克风"><figcaption>Voice / 02</figcaption></figure>
+          </div>
+        </section>
+
+        <section id="experience" class="content-card">
+          <div class="card-header">
+            <h2>教育与实习</h2>
+            <span class="section-index">02 / Experience</span>
+          </div>
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="time">2026.09 — 至今</div>
+              <div class="timeline-body">
+                <h3>香港岭南大学｜艺术科技与商业 硕士</h3>
+                <p>研究方向：艺术与科技结合、文化项目管理。</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <div class="time">2022.09 — 2026.06</div>
+              <div class="timeline-body">
+                <h3>莆田学院｜音乐学（师范）本科</h3>
+                <p>成绩：77.81 / 100，综合基础扎实，兼具教学与表演实践。</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <div class="time">2025.09 — 2025.12</div>
+              <div class="timeline-body">
+                <h3>音乐教师｜莆田文献中学</h3>
+                <ul>
+                  <li>负责初中生音乐课程教学，设计互动型课堂活动。</li>
+                  <li>组织合唱排练与校园音乐活动，推动学生舞台表达能力提升。</li>
+                </ul>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <div class="time">2025.07 — 2025.09</div>
+              <div class="timeline-body">
+                <h3>音乐总监助理｜福建省晋江市民族乐团</h3>
+                <ul>
+                  <li>协助制定排练安排，整理乐谱与音频素材。</li>
+                  <li>参与国庆音乐会全流程筹备与现场演出执行。</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="projects" class="content-card">
+          <div class="card-header">
+            <h2>代表项目</h2>
+            <span class="section-index">03 / Projects</span>
+          </div>
+          <div class="project-grid">
+            <article class="project-card">
+              <div class="label">Live / Cultural</div>
+              <h3>大型文化活动现场统筹</h3>
+              <p>参与海峡论坛、妈祖文化周、校园庆典等现场流程设计与节目协调。</p>
+              <div class="project-stat">现场执行 · 10+ 场</div>
+            </article>
+            <article class="project-card">
+              <div class="label">Education</div>
+              <h3>音乐课堂与合唱排练</h3>
+              <p>设计课程架构、组织排练节奏与舞台呈现，提升学生参与感和表达力。</p>
+              <div class="project-stat">教学实践 · 200+ 学生</div>
+            </article>
+            <article class="project-card">
+              <div class="label">Heritage</div>
+              <h3>非遗文化演出协作</h3>
+              <p>参与妈祖文化旅游节、巡礼护送等非遗节目现场执行与节目衔接。</p>
+              <div class="project-stat">传统文化 · 深度参与</div>
+            </article>
+            <article class="project-card">
+              <div class="label">Team</div>
+              <h3>舞台与学生工作统筹</h3>
+              <p>负责表演任务安排、团队协作与流程保障，确保舞台呈现稳中有序。</p>
+              <div class="project-stat">统筹管理 · 协作强</div>
+            </article>
+          </div>
+        </section>
+
+        <section id="skills" class="content-card">
+          <div class="card-header">
+            <h2>专业技能</h2>
+            <span class="section-index">04 / Skills</span>
+          </div>
+          <div class="skill-grid">
+            <div class="skill-item">普通话母语（二甲证书）</div>
+            <div class="skill-item">英语沟通与表达</div>
+            <div class="skill-item">Microsoft Office 熟练</div>
+            <div class="skill-item">音乐排练与舞台统筹</div>
+            <div class="skill-item">项目执行与活动策划</div>
+            <div class="skill-item">跨文化现场协作</div>
+          </div>
+        </section>
+
+        <section id="contact" class="content-card">
+          <div class="card-header">
+            <h2>保持联系</h2>
+            <span class="section-index">05 / Hello</span>
+          </div>
+          <div class="contact-box">
+            <p>期待参与下一场有意义的艺术现场。</p>
+            <div class="contact-links">
+              <a href="mailto:zihhao_ww1@163.com">zihhao_ww1@163.com</a>
+              <a href="tel:67671044">6767 1044</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="guestbook" class="content-card">
+          <div class="card-header">
+            <h2>留言板</h2>
+            <span class="section-index">06 / Guestbook</span>
+          </div>
+          <div class="guestbook-layout">
+            <form class="guestbook-form" id="guestbook-form">
+              <label class="field-label" for="guestbook-name">你的称呼</label>
+              <input id="guestbook-name" name="name" type="text" maxlength="24" placeholder="例如：林老师" required>
+              <label class="field-label" for="guestbook-message">想说的话</label>
+              <textarea id="guestbook-message" name="message" maxlength="240" placeholder="留下你的想法、合作邀请或现场回忆" required></textarea>
+              <div class="form-meta"><span>留言会同步到同一浏览器中的打开页面</span><span id="message-count">0 / 240</span></div>
+              <button class="button primary guestbook-submit" type="submit">发布留言</button>
+              <p class="guestbook-status" id="guestbook-status" role="status" aria-live="polite"></p>
+            </form>
+            <div class="guestbook-list" id="guestbook-list" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      <span>王子壕 / 个人简历</span>
+      <span>For portfolio presentation</span>
+    </footer>
+  </main>
+
+  <script type="module" src="https://unpkg.com/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
+  <script>
+    const sections = [...document.querySelectorAll('.content-card')];
+    const navLinks = [...document.querySelectorAll('.topnav a')];
+    const sideLinks = [...document.querySelectorAll('.side-nav a')];
+    const allLinks = [...navLinks, ...sideLinks];
+    const heroPanel = document.querySelector('.hero-panel');
+    const guestbookForm = document.querySelector('#guestbook-form');
+    const guestbookList = document.querySelector('#guestbook-list');
+    const messageInput = document.querySelector('#guestbook-message');
+    const messageCount = document.querySelector('#message-count');
+    const guestbookStatus = document.querySelector('#guestbook-status');
+    const guestbookKey = 'jayson-guestbook';
+    const guestbookChannel = 'jayson-guestbook-sync';
+    const guestbookApiUrl = window.location.protocol === 'file:'
+      ? 'http://localhost:3000/api/guestbook'
+      : `${window.location.origin}/api/guestbook`;
+
+    const safeReadGuestbook = () => {
+      try {
+        return JSON.parse(localStorage.getItem(guestbookKey) || '[]');
+      } catch (error) {
+        return [];
+      }
+    };
+
+    const setCurrentLink = id => {
+      allLinks.forEach(link => {
+        const isMatch = link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('active', isMatch);
+        link.classList.toggle('is-current', isMatch);
+      });
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+
+    sections.forEach(section => revealObserver.observe(section));
+
+    const navObserver = new IntersectionObserver((entries) => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible.length) setCurrentLink(visible[0].target.id);
+    }, { rootMargin: '-20% 0px -55% 0px', threshold: [0.2, 0.45, 0.7] });
+
+    sections.forEach(section => navObserver.observe(section));
+
+    if (heroPanel) {
+      heroPanel.addEventListener('pointermove', (event) => {
+        const rect = heroPanel.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        heroPanel.style.transform = `perspective(900px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg) translateY(-6px)`;
+      });
+      heroPanel.addEventListener('pointerleave', () => {
+        heroPanel.style.transform = '';
+      });
+    }
+
+    const formatGuestbookDate = timestamp => new Intl.DateTimeFormat('zh-CN', {
+      month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'
+    }).format(new Date(timestamp));
+
+    const renderGuestbook = (entries = safeReadGuestbook()) => {
+      guestbookList.replaceChildren();
+      if (!entries.length) {
+        const empty = document.createElement('p');
+        empty.className = 'guestbook-empty';
+        empty.textContent = '还没有留言，来留下第一句话吧。';
+        guestbookList.append(empty);
+        return;
+      }
+      entries.forEach(entry => {
+        const item = document.createElement('article');
+        item.className = 'guestbook-entry';
+        const header = document.createElement('div');
+        header.className = 'entry-header';
+        const meta = document.createElement('div');
+        meta.className = 'entry-meta';
+        const avatar = document.createElement('span');
+        avatar.className = 'entry-avatar';
+        avatar.textContent = String(entry.name || 'A').trim().charAt(0).toUpperCase() || 'A';
+        const name = document.createElement('span');
+        name.className = 'entry-name';
+        name.textContent = entry.name;
+        const time = document.createElement('time');
+        time.className = 'entry-time';
+        time.dateTime = new Date(entry.createdAt).toISOString();
+        time.textContent = formatGuestbookDate(entry.createdAt);
+        meta.append(avatar, name);
+        header.append(meta, time);
+        const message = document.createElement('p');
+        message.className = 'entry-message';
+        message.textContent = entry.message;
+        item.append(header, message);
+        guestbookList.append(item);
+      });
+    };
+
+    const syncGuestbookEntries = (entries) => {
+      const safeEntries = Array.isArray(entries) ? entries.slice(0, 30) : safeReadGuestbook();
+      localStorage.setItem(guestbookKey, JSON.stringify(safeEntries));
+      renderGuestbook(safeEntries);
+      if ('BroadcastChannel' in window) {
+        const channel = new BroadcastChannel(guestbookChannel);
+        channel.postMessage({ key: guestbookKey, entries: safeEntries });
+        channel.close();
+      }
+    };
+
+    const hydrateGuestbook = async () => {
+      try {
+        const response = await fetch(guestbookApiUrl, { cache: 'no-store' });
+        if (!response.ok) throw new Error('Fetch failed');
+        const entries = await response.json();
+        if (Array.isArray(entries)) {
+          localStorage.setItem(guestbookKey, JSON.stringify(entries));
+          renderGuestbook(entries);
+        }
+      } catch (error) {
+        renderGuestbook();
+      }
+    };
+
+    if (guestbookForm) {
+      messageInput.addEventListener('input', () => {
+        messageCount.textContent = `${messageInput.value.length} / 240`;
+      });
+
+      guestbookForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        const formData = new FormData(guestbookForm);
+        const name = formData.get('name').trim();
+        const message = formData.get('message').trim();
+        if (!name || !message) return;
+
+        guestbookStatus.textContent = '正在发布留言...';
+
+        try {
+          const response = await fetch(guestbookApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, message })
+          });
+
+          if (!response.ok) throw new Error('Post failed');
+          const entries = await response.json();
+          syncGuestbookEntries(entries);
+          guestbookForm.reset();
+          messageCount.textContent = '0 / 240';
+          guestbookStatus.textContent = '留言已发布，感谢你的分享。';
+        } catch (error) {
+          const localEntries = safeReadGuestbook();
+          const nextEntries = [{ name, message, createdAt: Date.now() }, ...localEntries].slice(0, 30);
+          localStorage.setItem(guestbookKey, JSON.stringify(nextEntries));
+          syncGuestbookEntries(nextEntries);
+          guestbookForm.reset();
+          messageCount.textContent = '0 / 240';
+          guestbookStatus.textContent = '留言已发布（离线保存），稍后将同步到共享列表。';
+        }
+      });
+
+      if ('BroadcastChannel' in window) {
+        const channel = new BroadcastChannel(guestbookChannel);
+        channel.onmessage = (event) => {
+          if (event.data && event.data.key === guestbookKey && Array.isArray(event.data.entries)) {
+            renderGuestbook(event.data.entries);
+          }
+        };
+      }
+
+      window.addEventListener('storage', (event) => {
+        if (event.key === guestbookKey) {
+          renderGuestbook();
+        }
+      });
+
+      hydrateGuestbook();
+    }
+
+    setCurrentLink('about');
+  </script>
+</body>
+</html>

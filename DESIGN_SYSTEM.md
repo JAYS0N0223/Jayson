@@ -46,26 +46,6 @@
 }
 ```
 
-以下为 `index.html` 实际使用的令牌名称与取值，新增组件请优先复用这些变量：
-
-```css
-:root {
-  --bg: #f5f5f7;
-  --bg-strong: #eff1f4;
-  --panel: rgba(255, 255, 255, 0.72);
-  --panel-strong: #ffffff;
-  --line: rgba(29, 29, 31, 0.12);
-  --text: #1d1d1f;
-  --muted: #696a70;
-  --soft: #8a8a8e;
-  --accent: #0071e3;
-  --accent-soft: rgba(0, 113, 227, 0.09);
-  --shadow: 0 24px 60px rgba(29, 29, 31, 0.1);
-}
-```
-
-Air 包装属于作品内专用色板，不进入全局令牌；当前取值为奶油白 `#f7e3cf`、暖沙 `#f3cfa9`、焦糖 `#eab887`、深棕文字 `#6b4326`。
-
 ### 3.2 字体
 
 ```css
@@ -213,10 +193,9 @@ Air 包装属于作品内专用色板，不进入全局令牌；当前取值为�
 - 图片在两栏内保持稳定
 
 ### 8.3 Mobile
-- 900px 以下：侧边栏改为堆叠式布局，内容区、项目卡、表单与作品过程网格改为单列；单列轨道使用 `minmax(0, 1fr)` 并为网格子项设置 `min-width: 0`，避免长代码块撑宽页面
-- 720px 以下：页面左右内边距收紧至 18px，Hero 改为单列，时间线日期与内容上下排列
-- 顶部导航在窄屏下改为横向滑动，隐藏滚动条但保留触摸滚动与键盘可达性
-- 标题适度缩小；`prefers-reduced-motion` 开启时关闭平滑滚动与进场动画
+- 侧边栏改为堆叠式布局
+- section 改为单列
+- 标题适度缩小
 - 导航保持可点击区域足够大
 
 ---
@@ -281,18 +260,3 @@ body {
 ```
 
 如果你需要，我可以下一步直接把这份设计系统继续落成一份可直接复制的 CSS 变量文件（例如 design-system.css），让你后续新页面可以直接复用。
----
-
-## 13. 作品集页面映射
-
-本仓库的 `index.html` 是这套系统的实际落地示例：
-
-| 作品 | 页面锚点 | 对应组件 / 规范 |
-| --- | --- | --- |
-| Air 便携包装 | `#work-air` | `.work-artifact`、专用暖色包装色板、纯 CSS 成品预览 |
-| 3D 实时名片 | `#work-3d` | `.hero-panel`、`.model-viewer`、`.param-grid` |
-| 共享留言板 | `#work-guestbook`、页面底部 `#guestbook` | `.thread`、`.process-grid`、`.guestbook-form` |
-| Apple 风设计系统 | `#work-system` | 本文档、`.token-row`、`.code-block` |
-| 文化现场 | `#work-live` | `.stage-grid`、`.timeline-item` |
-
-每件作品均按「成品 → 设计过程（用户洞察 / 草图与交互逻辑 / 关键参数 / 调试记录）→ 200 字总结」排列，便于评审逐件核对。
