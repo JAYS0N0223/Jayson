@@ -27,6 +27,25 @@ Apple 风格的单页个人简历 / 作品集，纯静态、无需构建，部�
 
 如需「无需 GitHub 账号」的无缝表单，可填写 `guestbook-config.js` 中的 Supabase 配置，页面会优先使用 Supabase；未配置时自动回退到 GitHub Issues。
 
+### 可选：切换到 Supabase（访客无需 GitHub 账号）
+
+1. 在 Supabase SQL Editor 执行：
+
+```sql
+create table guestbook (
+  id bigint generated always as identity primary key,
+  name text not null check (char_length(name) <= 24),
+  message text not null check (char_length(message) <= 240),
+  created_at timestamptz not null default now()
+);
+alter table guestbook enable row level security;
+create policy "public read" on guestbook for select using (true);
+create policy "public insert" on guestbook for insert with check (true);
+```
+
+2. 把项目 URL 和 **anon public key** 填入 `guestbook-config.js`，提交后页面自动切换模式。
+   安全提示：只填 anon public key，不要填 `service_role` key。
+
 ## 本地预览
 
 ```bash
