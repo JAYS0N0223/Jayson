@@ -140,7 +140,7 @@ body {
 - hover：导航轻微上浮 + 白底、卡片阴影加深、图片 `scale(1.04)`、名牌 `pointermove` 视差
 - 滚动动画（**fade-up 已真实启用**）：JS 确认支持 `IntersectionObserver` 后给 `<body>` 加 `.reveal-ready`，卡片初始 `opacity: 0; translateY(22px)`，进入视口加 `.is-visible` 变为 `opacity: 1; translateY(0)`，时长 `0.7s`，曲线 `cubic-bezier(0.2, 0.8, 0.2, 1)`
 - 导航高亮：第二个 `IntersectionObserver`（`rootMargin: -20% 0px -55% 0px`）+ `setCurrentLink()` 同步 `.topnav` 与 `.side-nav`
-- 降级保护：不支持 `IntersectionObserver`、用户开启 `prefers-reduced-motion: reduce`，或 URL 带 `?snapshot=1` 时，卡片直接显示、视差与动画全部关闭；`html { scroll-behavior: auto }`（`?snapshot=1` 用于生成网页快照存档）
+- 降级保护：不支持 `IntersectionObserver` 或用户开启 `prefers-reduced-motion: reduce` 时，卡片直接显示、视差与动画全部关闭；`html { scroll-behavior: auto }`
 - 统一时长 `200–700ms`，不使用高强度 / 闪烁式动画
 
 ```css

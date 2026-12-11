@@ -58,10 +58,6 @@ create policy "public insert" on guestbook for insert with check (true);
 2. 把项目 URL 和 **anon public key** 填入 `guestbook-config.js`，提交后页面自动切换模式。
    安全提示：只填 anon public key，不要填 `service_role` key。
 
-## 网页快照存档
-
-提交作业需附完整页面截图。访问 `https://jays0n0223.github.io/Jayson/?snapshot=1` 可关闭进场动画，便于截取无过渡态的完整长图；仓库中不包含截图文件，快照请单独保存提交。
-
 ## 本地预览
 
 ```bash
