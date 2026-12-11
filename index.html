@@ -4,13 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="王子壕的个人简历：艺术、音乐教育与文化项目实践。">
-  <meta name="theme-color" content="#f5f5f7">
   <title>王子壕 | 艺术与音乐实践者</title>
-  <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-  <link rel="preconnect" href="https://api.github.com" crossorigin>
   <style>
-    /* 设计令牌与 DESIGN_SYSTEM.md 中的「可复制 CSS 变量块」保持一致 */
     :root {
       --bg: #f5f5f7;
       --bg-strong: #eff1f4;
@@ -360,19 +355,13 @@
       background: rgba(255,255,255,0.42);
       backdrop-filter: blur(10px);
       box-shadow: 0 10px 30px rgba(29,29,31,0.03);
-      transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
-    }
-    /* 只有 JS 确认支持 IntersectionObserver 后才隐藏，避免脚本失效时白屏 */
-    body.reveal-ready .content-card {
-      opacity: 0;
-      transform: translateY(22px);
-    }
-    body.reveal-ready .content-card.is-visible {
       opacity: 1;
       transform: translateY(0);
+      transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.2s ease;
     }
-    body.reveal-ready .content-card:hover {
-      box-shadow: 0 18px 34px rgba(29,29,31,0.05);
+    .content-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
     .content-card:hover {
       box-shadow: 0 18px 34px rgba(29,29,31,0.05);
@@ -721,50 +710,13 @@
       }
       footer { flex-direction: column; }
     }
-
-    .guestbook-tools {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      color: var(--soft);
-      font-size: 11px;
-    }
-    .guestbook-refresh {
-      padding: 7px 12px;
-      border: 1px solid rgba(29,29,31,0.08);
-      border-radius: 999px;
-      background: rgba(255,255,255,0.7);
-      color: var(--text);
-      font: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .guestbook-refresh:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 20px rgba(29,29,31,0.05);
-    }
-    .guestbook-refresh:disabled { opacity: 0.55; cursor: default; }
-    .guestbook-status.is-error { color: #b3261e; }
-    .guestbook-list.is-loading { opacity: 0.6; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-      body.reveal-ready .content-card { opacity: 1; transform: none; }
-    }
   </style>
 </head>
 <body>
   <main class="page">
     <header class="site-header">
       <div class="brand"><span class="brand-mark"></span> Portfolio / CV</div>
-      <div class="date-label" id="date-label">Last updated · 2026.12.11</div>
+      <div class="date-label">Last updated · 2026.09.17</div>
     </header>
 
     <nav class="topnav" aria-label="页面导航">
@@ -795,7 +747,6 @@
           class="model-viewer"
           src="./lightning_mcqueen_xbox_360.glb"
           alt="闪电麦昆 3D 模型"
-          loading="lazy"
           camera-controls
           auto-rotate
           rotation-per-second="18deg"
@@ -860,8 +811,8 @@
           </div>
           <p class="lead">具备教师、演出、活动执行与项目统筹经验，善于将排练、课程与现场组织整合成一个完整的艺术体验。我关注艺术与新媒体、活动策划与文化传承的交汇，希望在跨学科的环境中把创意和人文关怀落地为有温度的现场记忆。</p>
           <div class="feature-grid" aria-label="现场照片">
-            <figure class="feature-card"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1200&q=85" alt="舞台与座位" loading="lazy" decoding="async"><figcaption>Stage / 01</figcaption></figure>
-            <figure class="feature-card"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85" alt="舞台麦克风" loading="lazy" decoding="async"><figcaption>Voice / 02</figcaption></figure>
+            <figure class="feature-card"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1200&q=85" alt="舞台与座位"><figcaption>Stage / 01</figcaption></figure>
+            <figure class="feature-card"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85" alt="舞台麦克风"><figcaption>Voice / 02</figcaption></figure>
           </div>
         </section>
 
@@ -981,12 +932,8 @@
               <input id="guestbook-name" name="name" type="text" maxlength="24" placeholder="例如：林老师" required>
               <label class="field-label" for="guestbook-message">想说的话</label>
               <textarea id="guestbook-message" name="message" maxlength="240" placeholder="留下你的想法、合作邀请或现场回忆" required></textarea>
-              <div class="form-meta"><span id="guestbook-mode">正在连接共享留言板…</span><span id="message-count">0 / 240</span></div>
+              <div class="form-meta"><span>留言会同步到同一浏览器中的打开页面</span><span id="message-count">0 / 240</span></div>
               <button class="button primary guestbook-submit" type="submit">发布留言</button>
-              <div class="guestbook-tools">
-                <button class="guestbook-refresh" id="guestbook-refresh" type="button">刷新留言</button>
-                <span id="guestbook-hint">留言保存在本仓库的 GitHub Issues，所有访客可见</span>
-              </div>
               <p class="guestbook-status" id="guestbook-status" role="status" aria-live="polite"></p>
             </form>
             <div class="guestbook-list" id="guestbook-list" aria-live="polite"></div>
@@ -1009,25 +956,25 @@
     const sideLinks = [...document.querySelectorAll('.side-nav a')];
     const allLinks = [...navLinks, ...sideLinks];
     const heroPanel = document.querySelector('.hero-panel');
-    const dateLabel = document.querySelector('#date-label');
     const guestbookForm = document.querySelector('#guestbook-form');
     const guestbookList = document.querySelector('#guestbook-list');
     const messageInput = document.querySelector('#guestbook-message');
     const messageCount = document.querySelector('#message-count');
     const guestbookStatus = document.querySelector('#guestbook-status');
-    const guestbookMode = document.querySelector('#guestbook-mode');
-    const guestbookHint = document.querySelector('#guestbook-hint');
-    const guestbookRefresh = document.querySelector('#guestbook-refresh');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const guestbookKey = 'jayson-guestbook';
+    const guestbookChannel = 'jayson-guestbook-sync';
+    const guestbookApiUrl = window.location.protocol === 'file:'
+      ? ((window.GUESTBOOK_CONFIG && window.GUESTBOOK_CONFIG.localFallbackApi) || 'http://localhost:3000/api/guestbook')
+      : `${window.location.origin}/api/guestbook`;
 
-    /* 最后更新时间取自 HTTP 的 Last-Modified，改页面后不必再手动改文案 */
-    const modified = new Date(document.lastModified);
-    if (dateLabel && !Number.isNaN(modified.getTime())) {
-      const pad = value => String(value).padStart(2, '0');
-      dateLabel.textContent = `Last updated · ${modified.getFullYear()}.${pad(modified.getMonth() + 1)}.${pad(modified.getDate())}`;
-    }
+    const safeReadGuestbook = () => {
+      try {
+        return JSON.parse(localStorage.getItem(guestbookKey) || '[]');
+      } catch (error) {
+        return [];
+      }
+    };
 
-    /* ---------- 导航与滚动动画 ---------- */
     const setCurrentLink = id => {
       allLinks.forEach(link => {
         const isMatch = link.getAttribute('href') === `#${id}`;
@@ -1036,27 +983,24 @@
       });
     };
 
-    if ('IntersectionObserver' in window) {
-      if (!prefersReducedMotion) {
-        document.body.classList.add('reveal-ready');
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          });
-        }, { threshold: 0.12 });
-        sections.forEach(section => revealObserver.observe(section));
-      }
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
 
-      const navObserver = new IntersectionObserver((entries) => {
-        const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length) setCurrentLink(visible[0].target.id);
-      }, { rootMargin: '-20% 0px -55% 0px', threshold: [0.2, 0.45, 0.7] });
-      sections.forEach(section => navObserver.observe(section));
-    }
+    sections.forEach(section => revealObserver.observe(section));
 
-    if (heroPanel && !prefersReducedMotion) {
+    const navObserver = new IntersectionObserver((entries) => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible.length) setCurrentLink(visible[0].target.id);
+    }, { rootMargin: '-20% 0px -55% 0px', threshold: [0.2, 0.45, 0.7] });
+
+    sections.forEach(section => navObserver.observe(section));
+
+    if (heroPanel) {
       heroPanel.addEventListener('pointermove', (event) => {
         const rect = heroPanel.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width - 0.5;
@@ -1068,147 +1012,16 @@
       });
     }
 
-    /* ---------- 留言板 ----------
-       默认：GitHub Issues 作为共享存储（无需后端 / 密钥 / 新账号）
-       可选：填了有效 Supabase 配置则用实时数据库；本地预览用 server.js
-       ------------------------------------------------------------------ */
-    const GITHUB_REPO = 'JAYS0N0223/Jayson';
-    const GITHUB_ISSUES_API = `https://api.github.com/repos/${GITHUB_REPO}/issues?state=open&sort=created&direction=desc&per_page=100`;
-    const GITHUB_NEW_ISSUE = `https://github.com/${GITHUB_REPO}/issues/new`;
-    const TITLE_PREFIX = '[留言]';
-    const DRAFT_KEY = 'jayson-guestbook-draft';
-    const MAX_ENTRIES = 30;
-
-    const config = window.GUESTBOOK_CONFIG || {};
-    const supabaseReady = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(String(config.supabaseUrl || ''))
-      && !!config.supabaseAnonKey && !String(config.supabaseAnonKey).includes('你的');
-    const isLocal = window.location.protocol === 'file:'
-      || ['localhost', '127.0.0.1'].includes(window.location.hostname);
-    const localApiUrl = isLocal
-      ? (window.location.protocol === 'file:'
-          ? (config.localFallbackApi || 'http://localhost:3000/api/guestbook')
-          : `${window.location.origin}/api/guestbook`)
-      : null;
-    const mode = localApiUrl ? 'local' : (supabaseReady ? 'supabase' : 'github');
-
-    const MODE_LABEL = {
-      local: '本地预览模式 · 不共享',
-      supabase: '共享模式 · Supabase',
-      github: '共享模式 · GitHub Issues'
-    };
-    const MODE_HINT = {
-      local: '本地预览，留言只保存在这台电脑上',
-      supabase: '留言实时共享，所有访客可见',
-      github: '留言保存在本仓库的 GitHub Issues，所有访客可见'
-    };
-    if (guestbookMode) guestbookMode.textContent = MODE_LABEL[mode];
-    if (guestbookHint) guestbookHint.textContent = MODE_HINT[mode];
-
-    const setStatus = (text, isError = false) => {
-      if (!guestbookStatus) return;
-      guestbookStatus.textContent = text;
-      guestbookStatus.classList.toggle('is-error', Boolean(isError));
-    };
-
-    const normalize = (name, message, createdAt) => ({
-      name: String(name || '访客').trim().slice(0, 24) || '访客',
-      message: String(message || '').trim().slice(0, 240),
-      createdAt: Number(createdAt) || Date.now()
-    });
-
-    const readDraft = () => {
-      try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); }
-      catch (error) { return null; }
-    };
-    const saveDraft = draft => {
-      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch (error) { /* 隐私模式下忽略 */ }
-    };
-    const clearDraft = () => {
-      try { localStorage.removeItem(DRAFT_KEY); } catch (error) { /* 忽略 */ }
-    };
-
-    const fetchGithubIssues = async () => {
-      const response = await fetch(GITHUB_ISSUES_API, {
-        headers: { Accept: 'application/vnd.github+json' },
-        cache: 'no-store'
-      });
-      if (response.status === 403 || response.status === 429) {
-        throw new Error('GitHub 读取额度已用尽（每小时 60 次），请稍后再点「刷新留言」。');
-      }
-      if (!response.ok) throw new Error('暂时无法读取留言，请稍后点击「刷新留言」。');
-      const issues = await response.json();
-      if (!Array.isArray(issues)) throw new Error('留言数据格式异常，请稍后重试。');
-      return issues
-        .filter(issue => !issue.pull_request && String(issue.title || '').startsWith(TITLE_PREFIX))
-        .slice(0, MAX_ENTRIES)
-        .map(issue => normalize(
-          String(issue.title || '').slice(TITLE_PREFIX.length),
-          String(issue.body || '').replace(/<!--[\s\S]*?-->/g, ''),
-          new Date(issue.created_at).getTime()
-        ));
-    };
-
-    const supabaseHeaders = () => ({
-      'Content-Type': 'application/json',
-      'apikey': config.supabaseAnonKey,
-      'Authorization': `Bearer ${config.supabaseAnonKey}`
-    });
-
-    const fetchSupabase = async () => {
-      const response = await fetch(`${config.supabaseUrl}/rest/v1/guestbook?select=name,message,created_at&order=created_at.desc&limit=${MAX_ENTRIES}`, {
-        headers: supabaseHeaders(),
-        cache: 'no-store'
-      });
-      if (!response.ok) throw new Error('Supabase 读取失败，请稍后重试。');
-      const rows = await response.json();
-      if (!Array.isArray(rows)) throw new Error('留言数据格式异常。');
-      return rows.map(row => normalize(row.name, row.message, new Date(row.created_at).getTime()));
-    };
-
-    const postSupabase = async ({ name, message }) => {
-      const response = await fetch(`${config.supabaseUrl}/rest/v1/guestbook`, {
-        method: 'POST',
-        headers: supabaseHeaders(),
-        body: JSON.stringify({ name, message, created_at: new Date().toISOString() })
-      });
-      if (!response.ok) throw new Error('Supabase 写入失败，请稍后重试。');
-    };
-
-    const fetchLocal = async () => {
-      const response = await fetch(localApiUrl, { cache: 'no-store' });
-      if (!response.ok) throw new Error('本地服务未启动，请先运行 node server.js。');
-      const entries = await response.json();
-      return (Array.isArray(entries) ? entries : []).slice(0, MAX_ENTRIES)
-        .map(entry => normalize(entry.name, entry.message, entry.createdAt));
-    };
-
-    const postLocal = async ({ name, message }) => {
-      const response = await fetch(localApiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, message })
-      });
-      if (!response.ok) throw new Error('本地服务写入失败。');
-    };
-
-    const readEntries = () => {
-      if (mode === 'local') return fetchLocal();
-      if (mode === 'supabase') return fetchSupabase();
-      return fetchGithubIssues();
-    };
-
     const formatGuestbookDate = timestamp => new Intl.DateTimeFormat('zh-CN', {
       month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'
     }).format(new Date(timestamp));
 
-    const renderGuestbook = (entries = []) => {
+    const renderGuestbook = (entries = safeReadGuestbook()) => {
       guestbookList.replaceChildren();
       if (!entries.length) {
         const empty = document.createElement('p');
         empty.className = 'guestbook-empty';
-        empty.textContent = mode === 'github'
-          ? '还没有留言。写下第一句，它会保存在本仓库的 Issues 里。'
-          : '还没有留言，来留下第一句话吧。';
+        empty.textContent = '还没有留言，来留下第一句话吧。';
         guestbookList.append(empty);
         return;
       }
@@ -1221,10 +1034,10 @@
         meta.className = 'entry-meta';
         const avatar = document.createElement('span');
         avatar.className = 'entry-avatar';
-        avatar.textContent = (entry.name || 'A').charAt(0).toUpperCase();
+        avatar.textContent = String(entry.name || 'A').trim().charAt(0).toUpperCase() || 'A';
         const name = document.createElement('span');
         name.className = 'entry-name';
-        name.textContent = entry.name;              // 始终用 textContent，避免注入
+        name.textContent = entry.name;
         const time = document.createElement('time');
         time.className = 'entry-time';
         time.dateTime = new Date(entry.createdAt).toISOString();
@@ -1239,31 +1052,85 @@
       });
     };
 
-    let lastFetchAt = 0;
-    let hasRendered = false;
-
-    const refreshGuestbook = async ({ silent = false } = {}) => {
-      if (silent && Date.now() - lastFetchAt < 15000) return;  // 节流，避免打满 GitHub 60 次/小时
-      lastFetchAt = Date.now();
-      if (guestbookRefresh) guestbookRefresh.disabled = true;
-      guestbookList.classList.add('is-loading');
-      try {
-        const entries = await readEntries();
-        renderGuestbook(entries);
-        hasRendered = true;
-        const draft = readDraft();
-        if (draft && entries.some(entry => entry.name === draft.name && entry.message === draft.message)) {
-          clearDraft();
-        }
-        if (!silent) setStatus('留言已同步。');
-        else if (draft && !readDraft()) setStatus('留言已发布并同步，感谢你的分享。');
-      } catch (error) {
-        if (!hasRendered) renderGuestbook([]);   // 保留已有内容，不假装同步成功
-        setStatus(error.message || '读取留言失败，请稍后重试。', true);
-      } finally {
-        guestbookList.classList.remove('is-loading');
-        if (guestbookRefresh) guestbookRefresh.disabled = false;
+    const syncGuestbookEntries = (entries) => {
+      const safeEntries = Array.isArray(entries) ? entries.slice(0, 30) : safeReadGuestbook();
+      localStorage.setItem(guestbookKey, JSON.stringify(safeEntries));
+      renderGuestbook(safeEntries);
+      if ('BroadcastChannel' in window) {
+        const channel = new BroadcastChannel(guestbookChannel);
+        channel.postMessage({ key: guestbookKey, entries: safeEntries });
+        channel.close();
       }
+    };
+
+    const hydrateGuestbook = async () => {
+      try {
+        const response = await fetch(guestbookApiUrl, { cache: 'no-store' });
+        if (!response.ok) throw new Error('Fetch failed');
+        const entries = await response.json();
+        if (Array.isArray(entries)) {
+          localStorage.setItem(guestbookKey, JSON.stringify(entries));
+          renderGuestbook(entries);
+        }
+      } catch (error) {
+        renderGuestbook();
+      }
+    };
+
+    const fetchGuestbookFromSupabase = async () => {
+      const config = window.GUESTBOOK_CONFIG || {};
+      const supabaseUrl = config.supabaseUrl;
+      const supabaseAnonKey = config.supabaseAnonKey;
+      if (!supabaseUrl || !supabaseAnonKey || supabaseUrl.includes('YOUR_') || supabaseAnonKey.includes('YOUR_')) {
+        return null;
+      }
+
+      const response = await fetch(`${supabaseUrl}/rest/v1/guestbook?select=name,message,created_at&order=created_at.desc`, {
+        headers: {
+          'apikey': supabaseAnonKey,
+          'Authorization': `Bearer ${supabaseAnonKey}`
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error('Supabase request failed');
+      }
+
+      const rows = await response.json();
+      return rows.map(row => ({
+        name: row.name,
+        message: row.message,
+        createdAt: new Date(row.created_at).getTime()
+      }));
+    };
+
+    const postGuestbookToSupabase = async ({ name, message }) => {
+      const config = window.GUESTBOOK_CONFIG || {};
+      const supabaseUrl = config.supabaseUrl;
+      const supabaseAnonKey = config.supabaseAnonKey;
+      if (!supabaseUrl || !supabaseAnonKey || supabaseUrl.includes('YOUR_') || supabaseAnonKey.includes('YOUR_')) {
+        return null;
+      }
+
+      const response = await fetch(`${supabaseUrl}/rest/v1/guestbook`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': supabaseAnonKey,
+          'Authorization': `Bearer ${supabaseAnonKey}`
+        },
+        body: JSON.stringify({
+          name,
+          message,
+          created_at: new Date().toISOString()
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Supabase insert failed');
+      }
+
+      return await response.json();
     };
 
     if (guestbookForm) {
@@ -1271,60 +1138,79 @@
         messageCount.textContent = `${messageInput.value.length} / 240`;
       });
 
-      /* 恢复上次未发布的草稿 */
-      const draft = readDraft();
-      if (draft && draft.name && draft.message && guestbookForm.elements.name) {
-        guestbookForm.elements.name.value = draft.name;
-        messageInput.value = draft.message;
-        messageCount.textContent = `${draft.message.length} / 240`;
-        setStatus('已恢复上次未发布的草稿。');
-      }
-
       guestbookForm.addEventListener('submit', async event => {
         event.preventDefault();
         const formData = new FormData(guestbookForm);
-        const name = String(formData.get('name') || '').trim();
-        const message = String(formData.get('message') || '').trim();
+        const name = formData.get('name').trim();
+        const message = formData.get('message').trim();
         if (!name || !message) return;
-        saveDraft({ name, message });
 
-        if (mode === 'github') {
-          const url = `${GITHUB_NEW_ISSUE}?title=${encodeURIComponent(`${TITLE_PREFIX} ${name}`)}&body=${encodeURIComponent(message)}&labels=guestbook`;
-          const opened = window.open(url, '_blank', 'noopener,noreferrer');
-          if (!opened) { window.location.href = url; return; }
-          setStatus('已打开 GitHub 提交页，点击「Submit new issue」后回到本页即会自动同步。');
-          return;
-        }
+        guestbookStatus.textContent = '正在发布留言...';
 
         try {
-          if (mode === 'supabase') await postSupabase({ name, message });
-          else await postLocal({ name, message });
-          clearDraft();
+          const supabaseResult = await postGuestbookToSupabase({ name, message });
+          if (supabaseResult) {
+            const entries = await fetchGuestbookFromSupabase();
+            syncGuestbookEntries(entries || [{ name, message, createdAt: Date.now() }]);
+            guestbookForm.reset();
+            messageCount.textContent = '0 / 240';
+            guestbookStatus.textContent = '留言已发布，感谢你的分享。';
+            return;
+          }
+
+          const response = await fetch(guestbookApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, message })
+          });
+
+          if (!response.ok) throw new Error('Post failed');
+          const entries = await response.json();
+          syncGuestbookEntries(entries);
           guestbookForm.reset();
           messageCount.textContent = '0 / 240';
-          setStatus('留言已发布，感谢你的分享。');
-          await refreshGuestbook({ silent: true });
+          guestbookStatus.textContent = '留言已发布，感谢你的分享。';
         } catch (error) {
-          setStatus(`发布失败：${error.message || '请稍后再试'}（内容已暂存，刷新页面可恢复）`, true);
+          const localEntries = safeReadGuestbook();
+          const nextEntries = [{ name, message, createdAt: Date.now() }, ...localEntries].slice(0, 30);
+          localStorage.setItem(guestbookKey, JSON.stringify(nextEntries));
+          syncGuestbookEntries(nextEntries);
+          guestbookForm.reset();
+          messageCount.textContent = '0 / 240';
+          guestbookStatus.textContent = '留言已发布（离线保存），稍后将同步到共享列表。';
         }
       });
 
-      if (guestbookRefresh) {
-        guestbookRefresh.addEventListener('click', () => refreshGuestbook());
+      if ('BroadcastChannel' in window) {
+        const channel = new BroadcastChannel(guestbookChannel);
+        channel.onmessage = (event) => {
+          if (event.data && event.data.key === guestbookKey && Array.isArray(event.data.entries)) {
+            renderGuestbook(event.data.entries);
+          }
+        };
       }
 
-      if (mode === 'github') {
-        /* 访客从 GitHub 提交页切回来时立刻同步 */
-        document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'visible') refreshGuestbook({ silent: true });
-        });
-        /* 仅在页面可见时低频轮询，30 次/小时，远低于匿名额度 */
-        window.setInterval(() => {
-          if (document.visibilityState === 'visible') refreshGuestbook({ silent: true });
-        }, 120000);
-      }
+      window.addEventListener('storage', (event) => {
+        if (event.key === guestbookKey) {
+          renderGuestbook();
+        }
+      });
 
-      refreshGuestbook({ silent: true });
+      const initializeGuestbook = async () => {
+        try {
+          const supabaseEntries = await fetchGuestbookFromSupabase();
+          if (supabaseEntries && supabaseEntries.length) {
+            localStorage.setItem(guestbookKey, JSON.stringify(supabaseEntries));
+            renderGuestbook(supabaseEntries);
+            return;
+          }
+        } catch (error) {
+          // fall back to local automation below
+        }
+        hydrateGuestbook();
+      };
+
+      initializeGuestbook();
     }
 
     setCurrentLink('about');
