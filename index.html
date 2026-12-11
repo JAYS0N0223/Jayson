@@ -1511,7 +1511,8 @@
     const guestbookMode = document.querySelector('#guestbook-mode');
     const guestbookHint = document.querySelector('#guestbook-hint');
     const guestbookRefresh = document.querySelector('#guestbook-refresh');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      || new URLSearchParams(window.location.search).has('snapshot');
 
     /* 最后更新时间取自 HTTP 的 Last-Modified，改页面后不必再手动改文案 */
     const modified = new Date(document.lastModified);
