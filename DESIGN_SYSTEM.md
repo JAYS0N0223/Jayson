@@ -84,7 +84,9 @@ body {
 - hero 两栏：`minmax(0, 1.2fr)` + `minmax(260px, 0.78fr)`，间距 `56px`
 - 最小模块单元为 `<section class="content-card">`
 
-结构顺序：Portfolio / CV 标识 → 主导航 → Hero → Sidebar + Content（6 个 section）→ Footer。
+结构顺序：Portfolio / B3 标识 → 主导航 → Hero → Sidebar + Content（8 个 section）→ Footer。
+
+八个 section 依次为：创作脉络 → Air 便携包装 → 3D 实时名片 → 共享留言板 → Apple 风设计系统 → 文化现场 → 关于与联系 → 留言板。
 
 ---
 
@@ -101,6 +103,10 @@ body {
 | ProjectCard | `.project-grid` / `.project-card` / `.project-stat` | 两列网格，`--accent-soft` 徽标 |
 | TagPill | `.tag` / `.skill-item` | `999px` / `16px` 圆角，`::before` 加 `+` 装饰 |
 | Guestbook | `.guestbook-form` / `.guestbook-entry` / `.guestbook-refresh` | 表单 + 列表两栏，见第 7 节 |
+| WorkCard | `.work-head` / `.work-artifact` / `.work-summary` | 作品说明页容器，成品区 + 过程四格 + 作品说明 |
+| ProcessGrid | `.process-grid` / `.process-item` / `.param-grid` / `.param` | 用户洞察、草图与交互逻辑、关键参数、调试记录 |
+| Thread | `.thread` / `.thread-node` / `.thread-note` | 技术 → 艺术 → 文化的作品叙事线 |
+| TokenSwatch | `.token-row` / `.token-swatch` / `.code-block` | 色板与可复制 CSS 变量片段 |
 | Footer | `footer` | 两端对齐，mono 小字大写 |
 
 可直接复用的组件片段：
@@ -159,9 +165,21 @@ body.reveal-ready .content-card.is-visible { opacity: 1; transform: translateY(0
 
 ---
 
-## 7. 留言板与 3D 资源
+## 7. 作品集内容结构
 
-### 7.1 三种运行模式（按优先级自动判定）
+每件作品统一包含三项，对应作业要求：
+
+| 组成 | 页面实现 |
+| --- | --- |
+| 作品成品 | `.work-artifact`，可浏览 / 可交互 / 可播放；共享留言板的成品即页面底部 `#guestbook` |
+| 设计过程 | `.process-grid` 四格：用户洞察、草图与交互逻辑、关键参数、调试记录；参数另用 `.param-grid` 量化 |
+| 200 字总结 | `.work-summary`，每件一段作品说明 |
+
+五件作品沿「技术 → 艺术 → 文化」串联：3D 名片 / 共享留言板 / 设计系统解决"能不能做出来"，Air 包装与视觉系统解决"怎样被看见"，文化现场回到"为谁而做"。
+
+## 8. 留言板与 3D 资源
+
+### 8.1 三种运行模式（按优先级自动判定）
 
 | 模式 | 触发条件 | 共享范围 |
 | --- | --- | --- |
@@ -169,7 +187,7 @@ body.reveal-ready .content-card.is-visible { opacity: 1; transform: translateY(0
 | `supabase` | `guestbook-config.js` 填了有效 `.supabase.co` 地址 + anon key | 实时共享，访客无需账号 |
 | `github`（默认） | 其余情况，即线上 GitHub Pages | **共享**，留言存在本仓库 GitHub Issues |
 
-### 7.2 GitHub Issues 模式的数据约定
+### 8.2 GitHub Issues 模式的数据约定
 
 - 读取：`GET https://api.github.com/repos/JAYS0N0223/Jayson/issues?state=open&sort=created&direction=desc&per_page=100`
 - 过滤：标题以 `[留言]` 开头、且不是 PR；取前 30 条
@@ -179,7 +197,7 @@ body.reveal-ready .content-card.is-visible { opacity: 1; transform: translateY(0
 - 管理：在仓库 Issues 中关闭对应 issue 即下架留言
 - 草稿：`localStorage` 的 `jayson-guestbook-draft` 只用于恢复未发布内容，**不冒充共享数据**
 
-### 7.3 资源加载
+### 8.3 资源加载
 
 - `model-viewer@4.1.0` 从 unpkg 以 `type="module"` 加载，`loading="lazy"` 延迟拉取 2.1MB 的 `.glb`
 - 两张 Unsplash 图片 `loading="lazy" decoding="async"`
@@ -188,12 +206,12 @@ body.reveal-ready .content-card.is-visible { opacity: 1; transform: translateY(0
 
 ---
 
-## 8. 不建议做的事
+## 9. 不建议做的事
 
 大面积强烈色块、过多层叠阴影、复杂多彩动画、过长行文区块；不要把 `service_role` 等长期密钥写进前端文件。
 
 ---
 
-## 9. 一句话总结
+## 10. 一句话总结
 
 让内容像产品一样被精心包装，但不失真实感与专业度；所有视觉规范都能在 `index.html` 里找到对应实现。

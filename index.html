@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="王子壕的个人简历：艺术、音乐教育与文化项目实践。">
+  <meta name="description" content="王子壕的在线作品集：整合可携包装品牌、实时 3D、共享留言板、设计系统与文化现场的系列实践。">
   <meta name="theme-color" content="#f5f5f7">
-  <title>王子壕 | 艺术与音乐实践者</title>
+  <title>王子壕 | 个人作品集 · 技术 × 艺术 × 文化</title>
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <link rel="preconnect" href="https://api.github.com" crossorigin>
@@ -758,32 +758,309 @@
       }
       body.reveal-ready .content-card { opacity: 1; transform: none; }
     }
-  </style>
-</head>
-<body>
+
+    /* ---------- 作品集：创作脉络 ---------- */
+    .thread {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .thread-node {
+      position: relative;
+      padding: 18px 20px 20px;
+      border: 1px solid rgba(29,29,31,0.08);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.66);
+    }
+    .thread-node:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 700;
+      z-index: 1;
+    }
+    .thread-index {
+      color: var(--accent);
+      font: 11px var(--mono);
+      letter-spacing: 0.14em;
+    }
+    .thread-node h3 {
+      margin: 8px 0 6px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .thread-node p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .thread-note {
+      margin: 16px 0 0;
+      padding-left: 14px;
+      border-left: 2px solid var(--accent);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* ---------- 作品卡 ---------- */
+    .work-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .work-head h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(26px, 3vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -0.05em;
+      font-weight: 600;
+    }
+    .work-kicker {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--accent);
+      font: 11px var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .work-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .work-tag {
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.55);
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .work-artifact {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 260px;
+      padding: 24px;
+      border: 1px solid rgba(29,29,31,0.08);
+      border-radius: 22px;
+      background: linear-gradient(150deg, rgba(255,255,255,0.86), rgba(239,241,244,0.9));
+      overflow: hidden;
+    }
+    .work-artifact.dark {
+      background: linear-gradient(150deg, rgba(15,15,18,0.96), rgba(36,36,40,0.92));
+    }
+    .artifact-caption {
+      position: absolute;
+      right: 16px;
+      bottom: 12px;
+      color: var(--soft);
+      font: 10px var(--mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .work-artifact.dark .artifact-caption { color: rgba(255,255,255,0.6); }
+    .artifact-label {
+      margin: 14px 0 0;
+      color: var(--soft);
+      font-size: 12px;
+    }
+
+    /* Air 包装视觉（纯 CSS 呈现，无需外部图） */
+    .air-pack {
+      position: relative;
+      width: 190px;
+      height: 250px;
+      padding: 22px 18px;
+      border-radius: 18px 18px 26px 26px;
+      background: linear-gradient(160deg, #f7e3cf 0%, #f3cfa9 55%, #eab887 100%);
+      box-shadow: 0 26px 46px rgba(160,110,60,0.22), inset 0 0 0 1px rgba(255,255,255,0.55);
+      transform: rotate(-4deg);
+      color: #6b4326;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .air-pack::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 18px;
+      right: 18px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(107,67,38,0.18);
+    }
+    .air-pack .air-brand {
+      font-family: var(--display);
+      font-size: 54px;
+      font-weight: 700;
+      letter-spacing: -0.09em;
+      line-height: 1;
+    }
+    .air-pack .air-sub { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
+    .air-pack .air-foot { font-size: 11px; line-height: 1.6; opacity: 0.8; }
+    .air-swatch { display: flex; gap: 8px; margin-top: 16px; }
+    .air-swatch span { width: 26px; height: 26px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
+
+    /* 3D 作品成品 */
+    .work-model {
+      width: 100%;
+      height: 260px;
+      --poster-color: transparent;
+      --progress-bar-color: #ffffff;
+      --progress-mask: rgba(255,255,255,0.16);
+    }
+    .param-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      margin-top: 18px;
+    }
+    .param {
+      padding: 12px 14px;
+      border: 1px solid rgba(29,29,31,0.08);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.66);
+    }
+    .param dt { color: var(--soft); font: 10px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+    .param dd { margin: 6px 0 0; color: var(--text); font-size: 13px; font-weight: 600; }
+
+    /* 设计过程四格 */
+    .process-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0 12px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .process-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .process-item {
+      padding: 14px 16px;
+      border: 1px solid rgba(29,29,31,0.08);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.6);
+    }
+    .process-item dt { color: var(--accent); font: 10px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+    .process-item dd { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+    .work-summary {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-left: 3px solid rgba(0,113,227,0.7);
+      border-radius: 0 16px 16px 0;
+      background: rgba(0,113,227,0.045);
+    }
+    .summary-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: var(--accent);
+      font: 11px var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .work-summary p { margin: 0; color: var(--text); font-size: 14px; line-height: 1.85; }
+
+    /* 设计系统令牌展示 */
+    .token-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .token-swatch {
+      width: 92px;
+      text-align: center;
+      font: 10px var(--mono);
+      color: var(--muted);
+    }
+    .token-swatch i {
+      display: block;
+      height: 54px;
+      margin-bottom: 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .code-block {
+      width: 100%;
+      margin: 18px 0 0;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #1d1d1f;
+      color: #e8e8ed;
+      font: 12px/1.7 var(--mono);
+      overflow-x: auto;
+      text-align: left;
+    }
+    .code-block .c-key { color: #7fd1ff; }
+    .code-block .c-val { color: #ffd7a8; }
+
+    /* 现场影像 */
+    .stage-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; width: 100%; }
+    .stage-photo {
+      position: relative;
+      overflow: hidden;
+      min-height: 210px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #dfe3ea, #cdd5dd);
+    }
+    .stage-photo img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: saturate(0.9) contrast(1.05);
+      transition: transform 0.6s ease;
+    }
+    .stage-photo:hover img { transform: scale(1.04); }
+    .stage-photo figcaption {
+      position: absolute; right: 14px; bottom: 10px;
+      color: #fff; font: 10px var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      .thread { grid-template-columns: 1fr; }
+      .thread-node:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -16px; transform: translateX(50%); }
+      .param-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .process-grid, .stage-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .work-artifact { padding: 18px; }
+      .token-swatch { width: 72px; }
+    }
+  </style><body>
   <main class="page">
     <header class="site-header">
-      <div class="brand"><span class="brand-mark"></span> Portfolio / CV</div>
+      <div class="brand"><span class="brand-mark"></span> Portfolio / B3</div>
       <div class="date-label" id="date-label">Last updated · 2026.12.11</div>
     </header>
 
     <nav class="topnav" aria-label="页面导航">
-      <a href="#about">简介</a>
-      <a href="#experience">经历</a>
-      <a href="#projects">项目</a>
-      <a href="#skills">技能</a>
-      <a href="#contact">联系</a>
+      <a href="#thread">脉络</a>
+      <a href="#work-air">Air 包装</a>
+      <a href="#work-3d">3D 名片</a>
+      <a href="#work-guestbook">共享留言板</a>
+      <a href="#work-system">设计系统</a>
+      <a href="#work-live">文化现场</a>
+      <a href="#about">关于</a>
       <a href="#guestbook">留言</a>
     </nav>
 
     <header class="hero">
       <div>
-        <p class="eyebrow">Artist / educator / producer</p>
+        <p class="eyebrow">Technology / Art / Culture · Portfolio B3</p>
         <h1>把舞台变成现场。</h1>
-        <p class="hero-copy">我在音乐、舞台与文化项目之间搭建桥梁：负责课程设计、现场组织与项目执行，关注人与空间如何在真实场景里相遇，并被记住。</p>
+        <p class="hero-copy">从可携包装与实时 3D，到共享留言板、可复用的设计系统与文化现场记录：五件作品沿「技术 → 艺术 → 文化」展开，把系列实践整合成一个能被浏览、也能被使用的在线作品集。</p>
         <div class="hero-actions">
-          <a class="button primary" href="#contact">联络我</a>
-          <a class="button secondary" href="#experience">查看经历</a>
+          <a class="button primary" href="#thread">浏览作品</a>
+          <a class="button secondary" href="#about">联络我</a>
         </div>
       </div>
       <div class="hero-panel" aria-label="王子壕名片与闪电麦昆 3D 模型">
@@ -831,45 +1108,312 @@
         <div class="sidebar-block">
           <p class="sidebar-title">Focus</p>
           <div class="tag-list">
+            <span class="tag">技术落地</span>
             <span class="tag">艺术科技</span>
             <span class="tag">音乐教育</span>
-            <span class="tag">现场设计</span>
             <span class="tag">文化项目</span>
           </div>
         </div>
 
         <div class="sidebar-block">
-          <div class="note-box">我关注艺术如何在真实现场发生：从排练室、课堂到大型节庆和非遗舞台。</div>
+          <div class="note-box">五件作品共用一套设计系统：技术负责让它跑起来，艺术决定它被怎样看见，文化回答它为谁而做。</div>
         </div>
 
         <nav class="side-nav" aria-label="章节导航">
-          <a href="#about"><span>01</span> 个人简介</a>
-          <a href="#experience"><span>02</span> 教育与实习</a>
-          <a href="#projects"><span>03</span> 代表项目</a>
-          <a href="#skills"><span>04</span> 专业技能</a>
-          <a href="#contact"><span>05</span> 联系方式</a>
-          <a href="#guestbook"><span>06</span> 留言板</a>
+          <a href="#thread"><span>01</span> 创作脉络</a>
+          <a href="#work-air"><span>02</span> Air 便携包装</a>
+          <a href="#work-3d"><span>03</span> 3D 实时名片</a>
+          <a href="#work-guestbook"><span>04</span> 共享留言板</a>
+          <a href="#work-system"><span>05</span> Apple 风设计系统</a>
+          <a href="#work-live"><span>06</span> 文化现场</a>
+          <a href="#about"><span>07</span> 关于与联系</a>
+          <a href="#guestbook"><span>08</span> 留言板</a>
         </nav>
       </aside>
 
       <div class="content">
-        <section id="about" class="content-card">
+        <section id="thread" class="content-card">
           <div class="card-header">
-            <h2>个人简介</h2>
-            <span class="section-index">01 / About</span>
+            <h2>创作脉络</h2>
+            <span class="section-index">01 / Thread</span>
           </div>
-          <p class="lead">具备教师、演出、活动执行与项目统筹经验，善于将排练、课程与现场组织整合成一个完整的艺术体验。我关注艺术与新媒体、活动策划与文化传承的交汇，希望在跨学科的环境中把创意和人文关怀落地为有温度的现场记忆。</p>
-          <div class="feature-grid" aria-label="现场照片">
-            <figure class="feature-card"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1200&q=85" alt="舞台与座位" loading="lazy" decoding="async"><figcaption>Stage / 01</figcaption></figure>
-            <figure class="feature-card"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85" alt="舞台麦克风" loading="lazy" decoding="async"><figcaption>Voice / 02</figcaption></figure>
+          <p class="lead">这组作品不是并排摆放的项目卡片，而是一条从「能不能做出来」走到「为谁而做」的线索：先用技术把想法变成可运行、可交互的实体，再用统一的视觉语言让它们被认作同一个人所做，最后回到具体的人、场所与文化现场。</p>
+          <div class="thread" aria-label="作品间的逻辑关联">
+            <div class="thread-node">
+              <span class="thread-index">01 / TECHNOLOGY</span>
+              <h3>把想法做成能跑的东西</h3>
+              <p>3D 实时名片、共享留言板与 CSS 令牌系统：用可交互、可复用、可验证的实现，回答「技术如何承载内容」。</p>
+            </div>
+            <div class="thread-node">
+              <span class="thread-index">02 / ART</span>
+              <h3>让现场被看见、被记住</h3>
+              <p>Apple 风视觉系统、暖色包装品牌与舞台影像：用色板、留白、圆角与动效节奏，建立一致的观看方式。</p>
+            </div>
+            <div class="thread-node">
+              <span class="thread-index">03 / CULTURE</span>
+              <h3>回到真实的人与场所</h3>
+              <p>街角喂猫的人、课堂里的学生、乐团与节庆舞台：所有形式最终都指向一次具体的相遇。</p>
+            </div>
+          </div>
+          <p class="thread-note">每件作品都包含可浏览的成品、设计过程记录与一段作品说明；五件作品共用同一套设计令牌，因此可以逐件阅读，也可以连成一条线。</p>
+        </section>
+
+        <section id="work-air" class="content-card">
+          <div class="work-head">
+            <div>
+              <span class="work-kicker">Work 01 / Brand &amp; System</span>
+              <h2>Air｜流浪猫粮便携包装</h2>
+            </div>
+            <div class="work-tags"><span class="work-tag">文化 · 日常场景</span><span class="work-tag">品牌视觉</span><span class="work-tag">响应式展示</span></div>
+          </div>
+          <div class="work-artifact">
+            <div class="air-pack">
+              <div>
+                <div class="air-brand">Air</div>
+                <div class="air-sub">For street cats</div>
+              </div>
+              <div>
+                <div class="air-swatch"><span style="background:#f7e3cf"></span><span style="background:#f3cfa9"></span><span style="background:#eab887"></span><span style="background:#6b4326"></span></div>
+                <div class="air-foot" style="margin-top:14px">单手开合 · 定量出料<br>随身带回 · 温暖友好</div>
+              </div>
+            </div>
+            <span class="artifact-caption">Artifact 01 / Packaging Visual</span>
+          </div>
+          <p class="artifact-label">成品：品牌视觉与包装结构说明，配套响应式展示网站用于约三分钟课堂演示。</p>
+          <div class="process-title">设计过程 / Process</div>
+          <div class="process-grid">
+            <dl class="process-item">
+              <dt>用户洞察</dt>
+              <dd>街头喂食者通常只有一只手空闲，需要单手开启、定量倒出并重新封口；同时不希望包装带着「施舍感」，而要显得被照顾、有温度。</dd>
+            </dl>
+            <dl class="process-item">
+              <dt>草图与交互逻辑</dt>
+              <dd>结构草图围绕「取 → 倒 → 封 → 带走」四步展开；展示端按品牌识别、包装结构、设计系统三段组织，滚动顺序即叙事顺序。</dd>
+            </dl>
+            <dl class="process-item">
+              <dt>关键参数</dt>
+              <dd>色板以 HEX 定义并输出为 CSS 变量；间距取 8 的倍数，圆角分 16 / 22 / 28 / 999px 四级；响应式保留小屏包装视觉与信息层级。</dd>
+            </dl>
+            <dl class="process-item">
+              <dt>调试记录</dt>
+              <dd>检查小屏下按钮点击区域是否足够、暖色在不同色温屏幕上的对比度，以及代码片段能否被协作者直接复制粘贴使用。</dd>
+            </dl>
+          </div>
+          <div class="work-summary">
+            <div class="summary-label"><span>200 字总结 / Statement</span><span>Work 01</span></div>
+            <p>「Air」是为街头喂食流浪猫的场景设计的可携猫粮包装品牌。项目起点是一个很具体的观察：喂食者往往只有一只手空闲，需要能单手开启、定量倒出、再封口带回的容器，同时不希望包装看起来像施舍，而要有被照顾的温度。因此视觉系统选择奶油白与暖橙的柔和组合、大圆角与圆润字形，让产品出现在街角时是友好的，而不只是功能性的。为了让方案真正落地，我把配色收敛成可查的 HEX 色板，并完整输出为 CSS 变量、间距尺度、圆角层级与组件代码片段，后续协作者可以直接复制使用。展示端做成响应式网站，用于课堂约三分钟的演示，在小屏上优先保证包装视觉与信息层级不塌。整个项目把用户洞察、品牌调性和工程化交付串成一条线，也成了后续几件作品的视觉基准。</p>
           </div>
         </section>
 
-        <section id="experience" class="content-card">
-          <div class="card-header">
-            <h2>教育与实习</h2>
-            <span class="section-index">02 / Experience</span>
+        <section id="work-3d" class="content-card">
+          <div class="work-head">
+            <div>
+              <span class="work-kicker">Work 02 / Realtime 3D</span>
+              <h2>闪电麦昆｜WebGL 实时名片</h2>
+            </div>
+            <div class="work-tags"><span class="work-tag">技术 · 实时渲染</span><span class="work-tag">艺术 · 视觉锚点</span><span class="work-tag">可交互</span></div>
           </div>
+          <div class="work-artifact dark">
+            <model-viewer
+              class="work-model"
+              src="./lightning_mcqueen_xbox_360.glb"
+              alt="可拖动与缩放的闪电麦昆 3D 模型"
+              loading="lazy"
+              camera-controls
+              auto-rotate
+              rotation-per-second="18deg"
+              shadow-intensity="1"
+              exposure="1.05"
+              environment-image="neutral"
+              interaction-prompt="auto">
+            </model-viewer>
+            <span class="artifact-caption">Artifact 02 / Drag &amp; Zoom</span>
+          </div>
+          <p class="artifact-label">成品：可拖动、可缩放的实时 3D 模型；页面顶部黑色名牌中亦嵌入同一模型实例。</p>
+          <dl class="param-grid">
+            <div class="param"><dt>Model</dt><dd>2.1 MB · glb</dd></div>
+            <div class="param"><dt>Viewer</dt><dd>model-viewer 4.1.0</dd></div>
+            <div class="param"><dt>Rotation</dt><dd>18 deg / s</dd></div>
+            <div class="param"><dt>Tilt</dt><dd>±10° / ±12°</dd></div>
+          </dl>
+          <div class="process-title">设计过程 / Process</div>
+          <div class="process-grid">
+            <dl class="process-item">
+              <dt>用户洞察</dt>
+              <dd>作品集首页需要一个能被「动手」的入口：访客不只阅读文字，而是拖一下、转一下，就能确认这个网站真的有技术含量。</dd>
+            </dl>
+            <dl class="process-item">
+              <dt>草图与交互逻辑</dt>
+              <dd>2D 名牌跟随指针做透视倾斜，3D 物件在其上自动旋转；两者共享同一套缓动节奏，让排版与模型看起来属于同一个空间。</dd>
+            </dl>
+            <dl class="process-item">
+              <dt>关键参数</dt>
+              <dd>camera-controls、auto-rotate、rotation-per-second 18deg、shadow-intensity 1、exposure 1.05、environment-image neutral。</dd>
+            </dl>
+            <dl class="process-item">
+              <dt>调试记录</dt>
+              <dd>用 loading="lazy" 与 preconnect 把大模型和外链脚本移出首屏关键路径；验证 CDN 或 glb 失败时黑色名牌与姓名仍完整成立。</dd>
+            </dl>
+          </div>
+          <div class="work-summary">
+            <div class="summary-label"><span>200 字总结 / Statement</span><span>Work 02</span></div>
+            <p>Hero 右侧的黑色立体名牌是整站的视觉锚点，我在其中嵌了一台可实时交互的 WebGL 模型：闪电麦昆。选择 3D 而不是静态图，是因为作品集需要证明「技术」不只是排版技巧，而是真的能把一个可旋转、可缩放的物件放进网页里。实现上用 model-viewer 4.1.0 加载 2.1MB 的 glb，开启 camera-controls 与每秒 18 度自动旋转，用 shadow-intensity、exposure 与 neutral 环境光统一质感；名牌本身跟随指针做正负十度与十二度的透视倾斜，让 2D 排版与 3D 物件产生同一套运动节奏。调试主要集中在两件事：用懒加载与预连接把大模型和外链脚本移出首屏关键路径，以及确认脚本或模型加载失败时黑色名牌与姓名仍然完整成立，页面不会出现空洞。</p>
+          </div>
+        </section>
+
+        <section id="work-guestbook" class="content-card">
+          <div class="work-head">
+            <div>
+              <span class="work-kicker">Work 03 / Interaction &amp; Data</span>
+              <h2>共享留言板｜把 Issues 当数据层</h2>
+            </div>
+            <div class="work-tags"><span class="work-tag">技术 · 全栈思路</span><span class="work-tag">交互设计</span><span class="work-tag">在线可用</span></div>
+          </div>
+          <div class="work-artifact">
+            <div class="thread" style="width:100%">
+              <div class="thread-node"><span class="thread-index">STEP 01</span><h3>填写</h3><p>页面生成预填的 issue 新建链接，访客在 GitHub 确认提交。</p></div>
+              <div class="thread-node"><span class="thread-index">STEP 02</span><h3>存储</h3><p>标题以 [留言] 开头，正文即留言内容，数据留在自己仓库。</p></div>
+              <div class="thread-node"><span class="thread-index">STEP 03</span><h3>同步</h3><p>匿名读取接口向所有访客展示同一份列表，刷新即一致。</p></div>
+            </div>
+            <span class="artifact-caption">Artifact 03 / Interaction Flow</span>
+          </div>
+          <p class="artifact-label">成品：本页底部「留言板」即可直接发布与刷新，是这件作品的实际运行版本 → <a href="#guestbook">前往可用成品</a>。</p>
+          <dl class="param-grid">
+            <div class="param"><dt>Storage</dt><dd>GitHub Issues</dd></div>
+            <div class="param"><dt>Rate limit</dt><dd>60 / 小时</dd></div>
+            <div class="param"><dt>Polling</dt><dd>120 秒</dd></div>
+            <div class="param"><dt>Throttle</dt><dd>15 秒</dd></div>
+          </dl>
+          <div class="process-title">设计过程 / Process</div>
+          <div class="process-grid">
+            <dl class="process-item">
+              <dt>用户洞察</dt>
+              <dd>原留言只写进本机 localStorage，换台设备就消失；访客以为在交流，其实没有任何交流发生，这是必须先解决的真实缺陷。</dd>
+            </dl>
+            <dl class="process-item">
+              <dt>草图与交互逻辑</dt>
+              <dd>三条同步路径：首次加载、页面重新可见、定时轮询，外加手动刷新；提交失败保留草稿，成功后清除，不显示假数据。</dd>
+            </dl>
+            <dl class="process-item">
+              <dt>关键参数</dt>
+              <dd>匿名读取 60 次/小时，轮询 120 秒且仅页面可见，节流 15 秒；三种模式按部署环境自动判定，取前 30 条。</dd>
+            </dl>
+            <dl class="process-item">
+              <dt>调试记录</dt>
+              <dd>验证接口跨域头与限流提示、渲染一律用 textContent 防注入、关闭 issue 即下架、以及额度耗尽时给出明确文案而非白屏。</dd>
+            </dl>
+          </div>
+          <div class="work-summary">
+            <div class="summary-label"><span>200 字总结 / Statement</span><span>Work 03</span></div>
+            <p>留言板原本只是页面里的一个互动装饰，直到我发现一个真实缺陷：访客写下的话只存在自己浏览器的 localStorage 里，换台设备就消失，所谓「留言」根本没有交流发生。于是我把它重做成一件完整的作品。数据层不再依赖自建服务器或需要注册的数据库，而是直接把 GitHub Issues 当作共享存储：匿名读取开放且允许跨域，发布走预填的 issue 新建页，标题以特定标记作为过滤约定，关闭 issue 即下架内容。前端补上首次加载、页面重新可见、两分钟轮询与手动刷新四条同步路径，并用十五秒节流守住匿名接口每小时六十次的额度；渲染一律使用 textContent，草稿只用于恢复未发布内容，绝不冒充共享数据。它还保留本地与 Supabase 两种可切换模式，让同一套界面在不同部署环境下都能成立。</p>
+          </div>
+        </section>
+
+        <section id="work-system" class="content-card">
+          <div class="work-head">
+            <div>
+              <span class="work-kicker">Work 04 / Design System</span>
+              <h2>Apple 风设计系统｜可复用令牌</h2>
+            </div>
+            <div class="work-tags"><span class="work-tag">艺术 · 视觉语言</span><span class="work-tag">技术 · CSS 变量</span><span class="work-tag">工程化交付</span></div>
+          </div>
+          <div class="work-artifact">
+            <div class="token-row">
+              <div class="token-swatch"><i style="background:#f5f5f7"></i>#f5f5f7</div>
+              <div class="token-swatch"><i style="background:#ffffff"></i>#ffffff</div>
+              <div class="token-swatch"><i style="background:#696a70"></i>#696a70</div>
+              <div class="token-swatch"><i style="background:#1d1d1f"></i>#1d1d1f</div>
+              <div class="token-swatch"><i style="background:#0071e3"></i>#0071e3</div>
+            </div>
+            <span class="artifact-caption">Artifact 04 / Tokens</span>
+          </div>
+          <pre class="code-block"><code><span class="c-key">:root</span> {
+  <span class="c-key">--bg</span>: <span class="c-val">#f5f5f7</span>;
+  <span class="c-key">--text</span>: <span class="c-val">#1d1d1f</span>;
+  <span class="c-key">--muted</span>: <span class="c-val">#696a70</span>;
+  <span class="c-key">--accent</span>: <span class="c-val">#0071e3</span>;
+  <span class="c-key">--shadow</span>: <span class="c-val">0 24px 60px rgba(29,29,31,.1)</span>;
+  <span class="c-key">--sans</span>: <span class="c-val">-apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif</span>;
+}</code></pre>
+          <p class="artifact-label">成品：<a href="https://github.com/JAYS0N0223/Jayson/blob/main/DESIGN_SYSTEM.md" target="_blank" rel="noopener">DESIGN_SYSTEM.md</a> 为完整规范，变量块可直接复制；本页所有组件均由它驱动。</p>
+          <div class="process-title">设计过程 / Process</div>
+          <div class="process-grid">
+            <dl class="process-item">
+              <dt>用户洞察</dt>
+              <dd>五件作品若各用一套视觉，访客会以为是五个人做的；需要先约定层级、留白与反馈强度，再让内容自由生长。</dd>
+            </dl>
+            <dl class="process-item">
+              <dt>草图与交互逻辑</dt>
+              <dd>布局草图为 1200px 容器内 240px 侧栏加内容区，断点 900 / 720px；组件清单逐一映射到真实 class 名。</dd>
+            </dl>
+            <dl class="process-item">
+              <dt>关键参数</dt>
+              <dd>圆角 16 / 18 / 22 / 28 / 30 / 999px，留白 8–96px 尺度，淡入 0.7s，缓动 cubic-bezier(0.2, 0.8, 0.2, 1)。</dd>
+            </dl>
+            <dl class="process-item">
+              <dt>调试记录</dt>
+              <dd>比对文档与实际 :root 令牌逐行一致；验证不支持 IntersectionObserver 或开启减少动态效果时内容仍完整可见。</dd>
+            </dl>
+          </div>
+          <div class="work-summary">
+            <div class="summary-label"><span>200 字总结 / Statement</span><span>Work 04</span></div>
+            <p>为了让五件作品看起来属于同一个人，我先做了一套 Apple 风设计系统，再让页面去服从它。核心是中性底色、单一蓝色强调色与大量留白，用圆角和半透明面板建立层级，交互只给轻微反馈，不让动画抢走内容的注意力。规范不是停在文字描述：色板给出精确 HEX 与 rgba 值，字体、圆角、留白尺度、阴影都有可复制的 CSS 变量块，组件清单逐一对应到页面里真实的 class 名，断点写明 900px 与 720px 各自的行为。滚动进场使用 0.7 秒的淡入位移，但只在浏览器支持 IntersectionObserver 且用户未开启减少动态效果时启用，脚本失效也不会白屏。文档与 index.html 的令牌逐行对齐，改代码时同步改文档，这套系统因此既是视觉规范，也是可以直接复用的工程资产。</p>
+          </div>
+        </section>
+
+        <section id="work-live" class="content-card">
+          <div class="work-head">
+            <div>
+              <span class="work-kicker">Work 05 / Live &amp; Culture</span>
+              <h2>文化现场｜从排练室到节庆舞台</h2>
+            </div>
+            <div class="work-tags"><span class="work-tag">文化 · 非遗与节庆</span><span class="work-tag">音乐教育</span><span class="work-tag">现场统筹</span></div>
+          </div>
+          <div class="work-artifact">
+            <div class="stage-grid">
+              <figure class="stage-photo"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="舞台与座位" loading="lazy" decoding="async"><figcaption>Stage / 01</figcaption></figure>
+              <figure class="stage-photo"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="舞台麦克风" loading="lazy" decoding="async"><figcaption>Voice / 02</figcaption></figure>
+            </div>
+            <span class="artifact-caption">Artifact 05 / Live Documentation</span>
+          </div>
+          <p class="artifact-label">成品：本页即作品说明页，含现场影像、流程记录与可核对的参与参数。</p>
+          <dl class="param-grid">
+            <div class="param"><dt>现场执行</dt><dd>10+ 场</dd></div>
+            <div class="param"><dt>教学实践</dt><dd>200+ 学生</dd></div>
+            <div class="param"><dt>周期</dt><dd>2022 – 2026</dd></div>
+            <div class="param"><dt>角色</dt><dd>教学 / 统筹 / 执行</dd></div>
+          </dl>
+          <div class="process-title">设计过程 / Process</div>
+          <div class="process-grid">
+            <dl class="process-item">
+              <dt>用户洞察</dt>
+              <dd>学生、乐手与现场观众的需求并不相同：有人要听懂，有人要接得上，有人只想顺利看完一整场，流程必须同时照顾三者。</dd>
+            </dl>
+            <dl class="process-item">
+              <dt>草图与交互逻辑</dt>
+              <dd>排练安排表、节目衔接表与流程节点构成主要「草图」；课堂以互动活动导入，舞台以节目顺序与空档填充为交互主线。</dd>
+            </dl>
+            <dl class="process-item">
+              <dt>关键参数</dt>
+              <dd>十场以上大型文化活动、两百名以上学生、合唱声部与队形、乐谱与音频素材版本、每次从排练室到舞台的转换节奏。</dd>
+            </dl>
+            <dl class="process-item">
+              <dt>调试记录</dt>
+              <dd>合唱队形与视线、伴奏素材版本核对、节目之间空档的填补，以及国庆音乐会全流程彩排后的顺序调整。</dd>
+            </dl>
+          </div>
+          <div class="work-summary">
+            <div class="summary-label"><span>200 字总结 / Statement</span><span>Work 05</span></div>
+            <p>这一件把我的音乐教育与舞台经验整理成可阅读的作品说明页。从莆田学院的师范训练、文献中学的课堂与合唱排练，到晋江民族乐团的国庆音乐会，再到海峡论坛、妈祖文化周与非遗巡礼的现场执行，我一直在做同一件事：把分散的人、节目、时间和空间组织成一次能被记住的相遇。设计过程里的「用户」是学生、乐手与现场观众；草图表现为排练安排、节目衔接表与流程节点；关键参数是十场以上的现场执行、两百名以上的学生，以及每一次从排练室到舞台的转换节奏。调试记录来自真实的现场：合唱队形与视线、乐谱与音频素材的版本、节目之间的空档如何被填满。把它放进作品集，是为了让「文化」不是一句标签，而有具体的过程与可核对的细节。</p>
+          </div>
+        </section>
+
+        <section id="about" class="content-card">
+          <div class="card-header">
+            <h2>关于与联系</h2>
+            <span class="section-index">07 / About</span>
+          </div>
+          <p class="lead">王子壕，艺术与音乐实践者，现于香港岭南大学攻读艺术科技与商业硕士。关注艺术与新媒体、活动策划与文化传承的交汇，希望在跨学科环境中把创意与人文关怀落成有温度的现场记忆。</p>
           <div class="timeline">
             <article class="timeline-item">
               <div class="time">2026.09 — 至今</div>
@@ -882,70 +1426,25 @@
               <div class="time">2022.09 — 2026.06</div>
               <div class="timeline-body">
                 <h3>莆田学院｜音乐学（师范）本科</h3>
-                <p>成绩：77.81 / 100，综合基础扎实，兼具教学与表演实践。</p>
+                <p>成绩：77.81 / 100，兼具教学与表演实践。</p>
               </div>
             </article>
             <article class="timeline-item">
               <div class="time">2025.09 — 2025.12</div>
               <div class="timeline-body">
                 <h3>音乐教师｜莆田文献中学</h3>
-                <ul>
-                  <li>负责初中生音乐课程教学，设计互动型课堂活动。</li>
-                  <li>组织合唱排练与校园音乐活动，推动学生舞台表达能力提升。</li>
-                </ul>
+                <p>负责初中音乐课程与互动型课堂设计，组织合唱排练与校园音乐活动。</p>
               </div>
             </article>
             <article class="timeline-item">
               <div class="time">2025.07 — 2025.09</div>
               <div class="timeline-body">
                 <h3>音乐总监助理｜福建省晋江市民族乐团</h3>
-                <ul>
-                  <li>协助制定排练安排，整理乐谱与音频素材。</li>
-                  <li>参与国庆音乐会全流程筹备与现场演出执行。</li>
-                </ul>
+                <p>协助制定排练安排、整理乐谱与音频素材，参与国庆音乐会全流程筹备与现场执行。</p>
               </div>
             </article>
           </div>
-        </section>
-
-        <section id="projects" class="content-card">
-          <div class="card-header">
-            <h2>代表项目</h2>
-            <span class="section-index">03 / Projects</span>
-          </div>
-          <div class="project-grid">
-            <article class="project-card">
-              <div class="label">Live / Cultural</div>
-              <h3>大型文化活动现场统筹</h3>
-              <p>参与海峡论坛、妈祖文化周、校园庆典等现场流程设计与节目协调。</p>
-              <div class="project-stat">现场执行 · 10+ 场</div>
-            </article>
-            <article class="project-card">
-              <div class="label">Education</div>
-              <h3>音乐课堂与合唱排练</h3>
-              <p>设计课程架构、组织排练节奏与舞台呈现，提升学生参与感和表达力。</p>
-              <div class="project-stat">教学实践 · 200+ 学生</div>
-            </article>
-            <article class="project-card">
-              <div class="label">Heritage</div>
-              <h3>非遗文化演出协作</h3>
-              <p>参与妈祖文化旅游节、巡礼护送等非遗节目现场执行与节目衔接。</p>
-              <div class="project-stat">传统文化 · 深度参与</div>
-            </article>
-            <article class="project-card">
-              <div class="label">Team</div>
-              <h3>舞台与学生工作统筹</h3>
-              <p>负责表演任务安排、团队协作与流程保障，确保舞台呈现稳中有序。</p>
-              <div class="project-stat">统筹管理 · 协作强</div>
-            </article>
-          </div>
-        </section>
-
-        <section id="skills" class="content-card">
-          <div class="card-header">
-            <h2>专业技能</h2>
-            <span class="section-index">04 / Skills</span>
-          </div>
+          <div class="process-title">专业技能 / Skills</div>
           <div class="skill-grid">
             <div class="skill-item">普通话母语（二甲证书）</div>
             <div class="skill-item">英语沟通与表达</div>
@@ -954,14 +1453,7 @@
             <div class="skill-item">项目执行与活动策划</div>
             <div class="skill-item">跨文化现场协作</div>
           </div>
-        </section>
-
-        <section id="contact" class="content-card">
-          <div class="card-header">
-            <h2>保持联系</h2>
-            <span class="section-index">05 / Hello</span>
-          </div>
-          <div class="contact-box">
+          <div class="contact-box" style="margin-top:24px">
             <p>期待参与下一场有意义的艺术现场。</p>
             <div class="contact-links">
               <a href="mailto:zihhao_ww1@163.com">zihhao_ww1@163.com</a>
@@ -973,9 +1465,10 @@
         <section id="guestbook" class="content-card">
           <div class="card-header">
             <h2>留言板</h2>
-            <span class="section-index">06 / Guestbook</span>
+            <span class="section-index">08 / Guestbook</span>
           </div>
-          <div class="guestbook-layout">
+          <p class="lead">这是 Work 03 的实际运行版本：留言保存在本仓库的 GitHub Issues，所有访客读到的都是同一份列表。</p>
+          <div class="guestbook-layout" style="margin-top:18px">
             <form class="guestbook-form" id="guestbook-form">
               <label class="field-label" for="guestbook-name">你的称呼</label>
               <input id="guestbook-name" name="name" type="text" maxlength="24" placeholder="例如：林老师" required>
@@ -996,8 +1489,8 @@
     </div>
 
     <footer>
-      <span>王子壕 / 个人简历</span>
-      <span>For portfolio presentation</span>
+      <span>王子壕 / 个人作品集 · B3</span>
+      <span>Technology × Art × Culture</span>
     </footer>
   </main>
 
@@ -1327,7 +1820,7 @@
       refreshGuestbook({ silent: true });
     }
 
-    setCurrentLink('about');
+    setCurrentLink('thread');
   </script>
 </body>
 </html>
